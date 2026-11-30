@@ -186,15 +186,17 @@ def append_experiment_log(results: list[dict[str, Any]], split: str, first: date
 
 
 def main(argv: Optional[list[str]] = None) -> int:
-    """CLI: python src/backtester.py [--holdout] [--refit-every N] [--max-forecasts N]."""
+    """CLI: python src/backtester.py [--holdout | --full] [--refit-every N] [--max-forecasts N]."""
     ap = argparse.ArgumentParser(description="Walk-forward backtest")
-    ap.add_argument("--holdout", action="store_true", help="evaluate on the frozen holdout set")
+    split = ap.add_mutually_exclusive_group()
+    split.add_argument("--holdout", action="store_true", help="evaluate on the frozen holdout set")
+    split.add_argument("--full", action="store_true", help="evaluate development + holdout in one pass")
     ap.add_argument("--refit-every", type=int, default=5)
     ap.add_argument("--max-forecasts", type=int, default=None)
     ap.add_argument("--db", type=Path, default=None)
     args = ap.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
-    run_backtest(db.connect(args.db), split="holdout" if args.holdout else "development",
+    run_backtest(db.connect(args.db), split="full" if args.full else "holdout" if args.holdout else "development",
                  refit_every=args.refit_every, max_forecasts=args.max_forecasts)
     return 0
 
