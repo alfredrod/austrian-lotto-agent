@@ -137,8 +137,10 @@ def run_backtest(conn, models: Optional[list[BaseModel]] = None, split: str = "d
         start, end = min_train, h_idx
     elif split == "holdout":
         start, end = h_idx, len(draws)
+    elif split == "full":
+        start, end = min_train, len(draws)
     else:
-        raise ValueError("split must be 'development' or 'holdout'")
+        raise ValueError("split must be 'development', 'holdout' or 'full'")
     if max_forecasts:
         start = max(start, end - max_forecasts)
     run_id = uuid.uuid4().hex[:12]
@@ -195,7 +197,3 @@ def main(argv: Optional[list[str]] = None) -> int:
     run_backtest(db.connect(args.db), split="holdout" if args.holdout else "development",
                  refit_every=args.refit_every, max_forecasts=args.max_forecasts)
     return 0
-
-
-if __name__ == "__main__":
-    sys.exit(main())
