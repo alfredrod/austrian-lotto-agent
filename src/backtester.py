@@ -197,3 +197,7 @@ def main(argv: Optional[list[str]] = None) -> int:
     run_backtest(db.connect(args.db), split="holdout" if args.holdout else "development",
                  refit_every=args.refit_every, max_forecasts=args.max_forecasts)
     return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
