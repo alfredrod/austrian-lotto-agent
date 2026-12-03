@@ -10,14 +10,14 @@
 
 ## Current data state
 <!-- DATA_STATE_START -->
-- Draws stored: 3709
-- Latest draw: 2026-11-29 [11, 17, 30, 32, 33, 37] + Zz 42
+- Draws stored: 3710
+- Latest draw: 2026-12-02 [4, 12, 20, 25, 26, 31] + Zz 44
 - Holdout start date (frozen): 2020-08-09
-- Live forecasts scored: 4
-  - bayesian_frequency: 1 forecasts, mean matches 1.000 (fair expectation 0.800)
-  - recency_weighted: 1 forecasts, mean matches 0.000 (fair expectation 0.800)
-  - ridge_historical: 1 forecasts, mean matches 3.000 (fair expectation 0.800)
-  - uniform_baseline: 1 forecasts, mean matches 0.000 (fair expectation 0.800)
+- Live forecasts scored: 8
+  - bayesian_frequency: 2 forecasts, mean matches 0.500 (fair expectation 0.800)
+  - recency_weighted: 2 forecasts, mean matches 0.500 (fair expectation 0.800)
+  - ridge_historical: 2 forecasts, mean matches 1.500 (fair expectation 0.800)
+  - uniform_baseline: 2 forecasts, mean matches 0.500 (fair expectation 0.800)
 <!-- DATA_STATE_END -->
 
 (The block above is rewritten automatically by `src/scheduler.py`.)
