@@ -2,6 +2,7 @@
 from datetime import date, timedelta
 
 import numpy as np
+import pytest
 
 import database as db
 from backtester import UNIFORM_BRIER, run_backtest, score, split_holdout, walk_forward
@@ -58,3 +59,16 @@ def test_run_backtest_records_results(tmp_path):
     assert {r["status"] for r in rows} == {"ok"}
     assert db.get_meta(conn, "holdout_start_date") is not None
     assert len(db.get_latest_backtest(conn)) == len(rows)
+
+
+def test_cli_split_flags(monkeypatch):
+    import backtester
+
+    seen = {}
+    monkeypatch.setattr(backtester.db, "connect", lambda path: None)
+    monkeypatch.setattr(backtester, "run_backtest", lambda conn, **kw: seen.update(kw) or [])
+    assert backtester.main(["--full"]) == 0 and seen["split"] == "full"
+    assert backtester.main(["--holdout"]) == 0 and seen["split"] == "holdout"
+    assert backtester.main([]) == 0 and seen["split"] == "development"
+    with pytest.raises(SystemExit):
+        backtester.main(["--holdout", "--full"])

@@ -66,7 +66,7 @@ def cmd_suggest(conn, args) -> int:
 
 
 def cmd_backtest(conn, args) -> int:
-    split = "holdout" if args.holdout else "development"
+    split = "full" if args.full else "holdout" if args.holdout else "development"
     if args.run:
         from backtester import run_backtest
         run_backtest(conn, split=split, refit_every=args.refit_every, max_forecasts=args.max_forecasts)
@@ -114,7 +114,9 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--combinations", type=int, default=1, help="how many lines to generate (default 1)")
     b = sub.add_parser("backtest", help="show (or run) backtest results vs random baseline")
     b.add_argument("--run", action="store_true")
-    b.add_argument("--holdout", action="store_true")
+    bsplit = b.add_mutually_exclusive_group()
+    bsplit.add_argument("--holdout", action="store_true")
+    bsplit.add_argument("--full", action="store_true", help="development + holdout in one pass")
     b.add_argument("--refit-every", type=int, default=5)
     b.add_argument("--max-forecasts", type=int, default=None)
     sub.add_parser("strategy", help="show strategy.md")

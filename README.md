@@ -41,6 +41,7 @@ python src/interface.py suggest --combinations 10
 python src/interface.py backtest               # latest results vs uniform baseline with 95% CIs
 python src/interface.py backtest --run         # re-run development backtest (logs to experiments.md)
 python src/interface.py backtest --run --holdout   # evaluate frozen holdout (use sparingly)
+python src/interface.py backtest --run --full      # development + holdout in one pass
 python src/interface.py strategy               # show strategy.md
 python src/interface.py experiments            # show experiments.md
 python src/interface.py update                 # fetch new draws, score & refresh forecasts
